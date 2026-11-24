@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ana Tomé — Propostas de layout</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Montserrat',sans-serif;background:#f4f4f4;color:#2E3A59;padding:72px 28px}
+  .wrap{max-width:1200px;margin:0 auto}
+  h1{font-family:'Cormorant Garamond',serif;color:#8B3A3A;font-size:52px;font-weight:600;line-height:1.1}
+  .sub{color:#5d6577;margin:12px 0 48px;max-width:640px;line-height:1.6}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  a.card{background:#fff;border-radius:14px;overflow:hidden;text-decoration:none;color:inherit;box-shadow:0 10px 30px rgba(46,58,89,.08);transition:.25s;display:flex;flex-direction:column}
+  a.card:hover{transform:translateY(-6px);box-shadow:0 20px 44px rgba(46,58,89,.14)}
+  .amostra{height:170px;display:flex;align-items:end;padding:22px;gap:8px}
+  .amostra i{width:34px;height:34px;border-radius:50%;border:2px solid rgba(255,255,255,.7)}
+  .txt{padding:26px}
+  .txt small{font-weight:600;color:#8B3A3A;letter-spacing:.1em;font-size:12px}
+  .txt h2{font-family:'Cormorant Garamond',serif;font-size:30px;margin:6px 0 12px}
+  .txt ul{padding-left:18px;color:#5d6577;font-size:14px;line-height:1.8}
+  .ver{margin-top:auto;padding:0 26px 26px;font-weight:600;color:#8B3A3A;font-size:14px}
+  .paleta{display:flex;gap:28px;margin-top:56px;flex-wrap:wrap;font-size:13px;color:#5d6577}
+  .paleta span{display:flex;align-items:center;gap:10px}
+  .paleta i{width:28px;height:28px;border-radius:6px;border:1px solid #ddd}
+  @media(max-width:900px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body><div class="wrap">
+  <h1>Portal Ana Tomé<br>Três propostas de layout</h1>
+  <p class="sub">Páginas iniciais com todas as seções do escopo: apresentação, trajetória, propósito e valores, frentes de trabalho, vagas, depoimentos, artigos, contato e WhatsApp. Conteúdo, foto e logo vêm da apresentação institucional (dez/2025); vagas, depoimentos e artigos ainda são ilustrativos.</p>
+  <div class="grid">
+    <a class="card" href="proposta-01-elegante.html">
+      <div class="amostra" style="background:#fff;border-bottom:1px solid #eee"><i style="background:#8B3A3A"></i><i style="background:#f4f4f4;border-color:#ddd"></i><i style="background:#fff;border-color:#ddd"></i></div>
+      <div class="txt"><small>PROPOSTA 01</small><h2>Elegante e institucional</h2><ul><li>Fundo claro, muito branco</li><li>Marsala em títulos e destaques</li><li>Cormorant Garamond nos títulos</li><li>Fotografia profissional e respiro</li></ul></div>
+      <div class="ver">Abrir proposta →</div>
+    </a>
+    <a class="card" href="proposta-02-corporativa.html">
+      <div class="amostra" style="background:#2E3A59"><i style="background:#2E3A59"></i><i style="background:#8B3A3A"></i><i style="background:#BFC8D1"></i></div>
+      <div class="txt"><small>PROPOSTA 02</small><h2>Corporativa e moderna</h2><ul><li>Azul petróleo como destaque</li><li>Marsala em chamadas e botões</li><li>Blocos de serviços e recrutamento</li><li>Visual estruturado e empresarial</li></ul></div>
+      <div class="ver">Abrir proposta →</div>
+    </a>
+    <a class="card" href="proposta-03-acolhedora.html">
+      <div class="amostra" style="background:#e8ecf0"><i style="background:#fff"></i><i style="background:#BFC8D1"></i><i style="background:#8B3A3A"></i></div>
+      <div class="txt"><small>PROPOSTA 03</small><h2>Humana e acolhedora</h2><ul><li>Branco e cinza azulado como base</li><li>Marsala nos detalhes</li><li>Fotos grandes, formas orgânicas</li><li>Textos próximos e convidativos</li></ul></div>
+      <div class="ver">Abrir proposta →</div>
+    </a>
+  </div>
+  <div class="paleta">
+    <span><i style="background:#8B3A3A"></i>Marsala #8B3A3A</span>
+    <span><i style="background:#f4f4f4"></i>Branco #F4F4F4</span>
+    <span><i style="background:#2E3A59"></i>Azul petróleo #2E3A59</span>
+    <span><i style="background:#BFC8D1"></i>Cinza azulado #BFC8D1</span>
+  </div>
+</div></body>
+</html>

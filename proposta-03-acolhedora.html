@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ana Tomé — Proposta 03 · Humana e acolhedora</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --marsala:#8B3A3A; --marsala-dk:#722f2f; --petroleo:#2E3A59; --cinza:#BFC8D1; --cinza-cl:#e8ecf0; --cinza-xcl:#f3f5f7; --branco:#f4f4f4;
+    --texto:#2c3343; --suave:#646c7c;
+    --serif:'Cormorant Garamond', Georgia, serif; --sans:'Montserrat', system-ui, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);color:var(--texto);background:#fff;line-height:1.75;font-size:16.5px;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+  .proto{background:var(--cinza);color:var(--petroleo);font-size:12px;text-align:center;padding:6px 12px;font-weight:500}
+
+  header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(8px)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:88px}
+  .logo img{height:44px;display:block}
+  nav ul{display:flex;gap:6px;list-style:none;font-size:14.5px;font-weight:500}
+  nav a{padding:9px 16px;border-radius:30px;transition:.2s}
+  nav a:hover{background:var(--cinza-xcl);color:var(--marsala)}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:15px 30px;border-radius:40px;font-weight:600;font-size:14.5px;transition:.2s;cursor:pointer;border:0;font-family:inherit}
+  .btn-m{background:var(--marsala);color:#fff}.btn-m:hover{background:var(--marsala-dk);transform:translateY(-1px)}
+  .btn-l{background:#fff;color:var(--texto);box-shadow:0 4px 16px rgba(46,58,89,.08)}.btn-l:hover{color:var(--marsala)}
+
+  h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.1;color:var(--petroleo)}
+  em.m{font-style:italic;color:var(--marsala);font-weight:500}
+  .foto{background:#d9dde2 center/cover no-repeat;position:relative}
+
+  .hero{position:relative;padding:40px 0 120px;overflow:hidden;isolation:isolate}
+  .hero::before{content:"";position:absolute;right:-180px;top:-120px;width:760px;height:760px;background:var(--cinza-cl);border-radius:58% 42% 47% 53% / 46% 55% 45% 54%;z-index:-1}
+  .hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+  .ola{display:inline-flex;align-items:center;gap:10px;background:var(--cinza-xcl);padding:8px 18px 8px 8px;border-radius:40px;font-size:14px;font-weight:500;margin-bottom:28px}
+  .ola i{width:30px;height:30px;border-radius:50%;background:url('img/ana-tome.jpg') center 12%/cover;display:block}
+  h1{font-size:clamp(44px,5.6vw,74px)}
+  .hero p{font-size:19px;color:var(--suave);margin:26px 0 38px;max-width:480px}
+  .acoes{display:flex;gap:14px;flex-wrap:wrap}
+  .hero .foto{aspect-ratio:1/1.12;border-radius:46% 54% 42% 58% / 52% 44% 56% 48%;box-shadow:0 40px 80px rgba(46,58,89,.18);background-position:center 10%}
+  .selo{position:absolute;left:-20px;bottom:40px;background:#fff;border-radius:22px;padding:18px 22px;box-shadow:0 18px 40px rgba(46,58,89,.14);max-width:260px;font-size:14px;line-height:1.5}
+  .selo b{font-family:var(--serif);font-size:22px;color:var(--marsala);display:block}
+
+  section{padding:120px 0}
+  .tint{background:var(--cinza-xcl)}
+  .chip{display:inline-block;font-size:13px;font-weight:600;color:var(--marsala);background:#f6eaea;padding:6px 16px;border-radius:30px;margin-bottom:20px}
+  h2{font-size:clamp(38px,4.6vw,58px);margin-bottom:22px}
+  .lead{font-size:18px;color:var(--suave);max-width:620px}
+
+  .sobre{display:grid;grid-template-columns:1.1fr .9fr;gap:80px;align-items:center}
+  .sobre .foto{aspect-ratio:4/5;border-radius:220px 220px 32px 32px;background-position:center 8%}
+  .sobre p+p{margin-top:18px}
+  .formacao{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+  .formacao span{background:#fff;border-radius:30px;padding:9px 18px;font-size:14px;font-weight:500;box-shadow:0 4px 14px rgba(46,58,89,.06)}
+  .assin{font-family:var(--serif);font-style:italic;font-size:34px;color:var(--marsala);margin-top:28px}
+
+  .ideologia{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:56px}
+  .ideia{background:var(--cinza-xcl);border-radius:28px;padding:40px}
+  .ideia h3{font-size:30px;margin-bottom:10px}
+  .ideia p{color:var(--suave);font-size:15.5px}
+  .ideia.prop{grid-column:1/-1;background:var(--marsala);color:#fff;display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center}
+  .ideia.prop h3{color:#f0c7c1;font-style:italic;font-weight:500}
+  .ideia.prop p{font-family:var(--serif);font-size:clamp(28px,3.2vw,40px);line-height:1.2;color:#fff}
+  .valores{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+  .valor{flex:1 1 200px;background:#fff;border:1px solid var(--cinza-cl);border-radius:24px;padding:24px 26px}
+  .valor b{font-family:var(--serif);font-size:24px;color:var(--marsala);display:block;font-weight:600}
+  .valor span{font-size:14px;color:var(--suave);line-height:1.55;display:block}
+
+  .servicos{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:56px}
+  .serv{background:#fff;border-radius:28px;padding:34px 28px;transition:.25s}
+  .serv:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(46,58,89,.1)}
+  .serv .bolha{width:54px;height:54px;border-radius:50% 46% 52% 48%;background:var(--cinza-cl);margin-bottom:20px;display:grid;place-items:center}
+  .serv .bolha svg{width:25px;height:25px;stroke:var(--marsala);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .serv h3{font-size:25px;margin-bottom:8px}
+  .serv p{color:var(--suave);font-size:14.5px;line-height:1.65}
+  .sigilo{margin-top:22px;background:#fff;border-radius:28px;padding:30px 34px;display:flex;gap:22px;align-items:center}
+  .sigilo .bolha{width:54px;height:54px;border-radius:50%;background:#f6eaea;display:grid;place-items:center;flex:none}
+  .sigilo svg{width:24px;height:24px;fill:var(--marsala)}
+  .sigilo b{font-family:var(--serif);font-size:24px;color:var(--petroleo);display:block}
+  .sigilo p{font-size:14.5px;color:var(--suave)}
+
+  .faixa{position:relative;height:540px;border-radius:40px;overflow:hidden;margin:0 28px}
+  .faixa .foto{position:absolute;inset:0}
+  .faixa::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(46,58,89,.88),rgba(46,58,89,.1))}
+  .faixa .txt{position:absolute;left:64px;bottom:64px;right:64px;max-width:640px;color:#fff;z-index:1}
+  .faixa blockquote{font-family:var(--serif);font-size:clamp(30px,3.6vw,48px);line-height:1.2;font-style:italic}
+  .faixa small{display:block;margin-top:18px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+
+  .depos{display:grid;grid-template-columns:1.2fr 1fr;gap:22px;margin-top:56px}
+  .depo{background:var(--cinza-xcl);border-radius:28px;padding:40px}
+  .depo.grande{grid-row:span 2;background:var(--petroleo);color:#fff;display:flex;flex-direction:column;justify-content:space-between}
+  .depo.grande p{font-family:var(--serif);font-size:32px;line-height:1.3}
+  .depo p{font-size:16px}
+  .quem{display:flex;gap:14px;align-items:center;margin-top:26px}
+  .quem i{width:52px;height:52px;border-radius:50%;flex:none;background:var(--cinza)}
+  .quem b{display:block;font-size:15px}.quem small{font-size:13px;opacity:.75}
+
+  .vagas-box{background:var(--petroleo);border-radius:40px;padding:72px;color:#fff;display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center;position:relative;overflow:hidden}
+  .vagas-box::after{content:"";position:absolute;right:-120px;top:-120px;width:360px;height:360px;border-radius:50%;background:rgba(191,200,209,.08)}
+  .vagas-box h2{color:#fff}.vagas-box .lead{color:#cbd3dd}
+  .vagas-box .chip{background:rgba(255,255,255,.1);color:#f0c7c1}
+  .vlist{display:grid;gap:12px;position:relative;z-index:1}
+  .v{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:20px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px;transition:.2s}
+  .v:hover{background:rgba(255,255,255,.13)}
+  .v b{display:block;font-weight:600}.v small{color:#b9c3cf;font-size:13.5px}
+  .v span{width:40px;height:40px;border-radius:50%;background:var(--marsala);display:grid;place-items:center;flex:none}
+
+  .artigos{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:56px}
+  .art .foto{aspect-ratio:1/1;border-radius:28px;margin-bottom:22px;transition:.3s}
+  .art:hover .foto{border-radius:50% 50% 28px 28px}
+  .art small{font-size:13px;color:var(--marsala);font-weight:600}
+  .art h3{font-size:26px;margin-top:6px}
+
+  .contato{background:var(--cinza-cl);border-radius:40px;padding:72px;display:grid;grid-template-columns:1fr 1fr;gap:56px}
+  .whats-card{background:#fff;border-radius:28px;padding:36px;display:flex;flex-direction:column;gap:18px}
+  .whats-card .btn.z{justify-content:center;background:#25D366;color:#fff}
+  .whats-card .btn svg{width:22px;height:22px;fill:#fff}
+  .info{font-size:15px;color:var(--suave);margin-top:28px;display:grid;gap:10px}
+  .info b{color:var(--texto);font-weight:600}
+  input,textarea{width:100%;border:0;border-radius:16px;padding:15px 18px;font:inherit;font-size:15px;background:var(--cinza-xcl);color:var(--texto)}
+  input:focus,textarea:focus{outline:2px solid var(--cinza)}
+
+  footer{padding:64px 0 40px;text-align:center;color:var(--suave);font-size:14px}
+  footer .logo img{height:52px;margin:0 auto 14px}
+  footer .tl{font-family:var(--serif);font-style:italic;font-size:22px;color:var(--marsala);margin-bottom:22px}
+  .redes{display:flex;gap:12px;justify-content:center;margin-bottom:26px;flex-wrap:wrap}
+  .redes a{padding:9px 18px;border-radius:30px;background:var(--cinza-xcl);font-weight:500}
+
+  .whats{position:fixed;right:26px;bottom:26px;width:60px;height:60px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 10px 28px rgba(0,0,0,.18);z-index:60}
+  .whats svg{width:30px;height:30px;fill:#fff}
+
+  @media (max-width:1080px){.servicos{grid-template-columns:1fr 1fr}}
+  @media (max-width:960px){
+    nav ul{display:none}
+    .hero .wrap,.sobre,.depos,.vagas-box,.contato,.ideologia{grid-template-columns:1fr}
+    .ideia.prop{grid-template-columns:1fr;gap:8px}
+    .hero::before{width:480px;height:480px;right:-200px}
+    .selo{left:0;bottom:-10px}
+    .servicos,.artigos{grid-template-columns:1fr}
+    section{padding:80px 0}
+    .vagas-box,.contato{padding:40px 26px;border-radius:28px}
+    .faixa{height:440px;margin:0 16px;border-radius:28px}
+    .faixa .txt{left:28px;right:28px;bottom:32px}
+    .depo.grande{grid-row:auto}
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="zap" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></symbol>
+</svg>
+
+<div class="proto">Protótipo de layout · vagas, depoimentos e artigos são ilustrativos</div>
+
+<header><div class="wrap nav">
+  <a href="#" class="logo"><img src="img/logo-ana-tome.png" alt="Ana Tomé"></a>
+  <nav><ul>
+    <li><a href="#sobre">Quem sou</a></li><li><a href="#ideologia">No que acredito</a></li><li><a href="#servicos">Como ajudo</a></li><li><a href="#vagas">Vagas</a></li><li><a href="#contato">Contato</a></li>
+  </ul></nav>
+  <a href="#contato" class="btn btn-m">Vamos conversar</a>
+</div></header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="ola"><i></i>Olá, que bom ter você aqui</span>
+      <h1>Cuidamos das pessoas que <em class="m">movem o seu negócio.</em></h1>
+      <p>Atração, retenção e desenvolvimento de pessoas — para que cada uma sinta orgulho em fazer parte.</p>
+      <div class="acoes"><a href="#servicos" class="btn btn-m">Descubra como posso ajudar</a><a href="#vagas" class="btn btn-l">Estou buscando uma vaga</a></div>
+    </div>
+    <div style="position:relative">
+      <div class="foto" style="background-image:url('img/ana-tome.jpg')" role="img" aria-label="Ana Tomé"></div>
+      <div class="selo"><b>Pessoas em crescimento,</b>equipes em sintonia.</div>
+    </div>
+  </div>
+</section>
+
+<section id="sobre" class="tint">
+  <div class="wrap sobre">
+    <div>
+      <span class="chip">Prazer, eu sou a Ana</span>
+      <h2>40 anos caminhando <em class="m">ao lado de pessoas.</em></h2>
+      <p class="lead">Sou consultora na área de Gente. Ao longo da minha trajetória, conduzi trabalhos de Team Building, treinamento de equipes, formação e mentoria de lideranças, recolocação profissional, recrutamento e seleção, cultura e estratégia e a implantação de áreas de RH.</p>
+      <p class="lead">Acredito em um RH próximo, humano e estratégico — que simplifica, fortalece e transforma.</p>
+      <div class="formacao">
+        <span>Pedagogia</span><span>Administração</span><span>MBA em Gestão Empresarial</span><span>Pós em Gestão de Pessoas · Fundação Dom Cabral</span>
+      </div>
+      <div class="assin">Ana Tomé</div>
+    </div>
+    <div class="foto" style="background-image:url('img/ana-tome.jpg')" role="img" aria-label="Retrato de Ana Tomé"></div>
+  </div>
+</section>
+
+<section id="ideologia">
+  <div class="wrap">
+    <span class="chip">No que acredito</span>
+    <h2>Nossa forma de cuidar de gente</h2>
+    <div class="ideologia">
+      <div class="ideia prop"><h3>Propósito</h3><p>Desenvolvemos e cuidamos das pessoas que movem o seu negócio.</p></div>
+      <div class="ideia"><h3>Missão</h3><p>Entregar soluções de Recursos Humanos que simplificam, fortalecem e transformam pessoas, equipes e negócios, atuando de forma próxima, humana e estratégica para gerar impacto real no desempenho das organizações.</p></div>
+      <div class="ideia"><h3>Visão</h3><p>Ser reconhecida como uma consultoria referência em desenvolvimento humano e gestão de pessoas, unindo profundidade técnica, simplicidade, proximidade e resultados concretos, para que empresas e profissionais prosperem de forma ética e duradoura.</p></div>
+    </div>
+    <div class="valores">
+      <div class="valor"><b>Seriedade</b><span>Qualidade e compromisso com quem confia em nós.</span></div>
+      <div class="valor"><b>Resultados</b><span>Metas e objetivos bem traçados.</span></div>
+      <div class="valor"><b>Empatia</b><span>Outros pontos de vista como ferramenta de transformação.</span></div>
+      <div class="valor"><b>Simplificação</b><span>Processos fortalecidos na “Base Zero”.</span></div>
+      <div class="valor"><b>Proximidade</b><span>Relações duradouras de confiança e parceria.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="servicos" class="tint">
+  <div class="wrap">
+    <span class="chip">Como posso te ajudar</span>
+    <h2>Cada empresa tem a sua história.<br>O cuidado é sob medida.</h2>
+    <div class="servicos">
+      <div class="serv"><div class="bolha"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg></div><h3>Recrutamento &amp; Seleção</h3><p>Encontrar as pessoas certas, com olhar para a cultura da sua empresa.</p></div>
+      <div class="serv"><div class="bolha"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></div><h3>Diagnósticos</h3><p>Engajamento, cultura, diversidade e segurança psicológica.</p></div>
+      <div class="serv"><div class="bolha"><svg viewBox="0 0 24 24"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M3 19c.6-3 2.6-4.5 5-4.5s4.4 1.5 5 4.5M11 19c.6-3 2.6-4.5 5-4.5s4.4 1.5 5 4.5"/></svg></div><h3>Lideranças e Equipes</h3><p>Desenvolver líderes e times para caminharem em sintonia.</p></div>
+      <div class="serv"><div class="bolha"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></div><h3>Mentorias Individuais</h3><p>Acompanhamento próximo de líderes estratégicos.</p></div>
+      <div class="serv"><div class="bolha"><svg viewBox="0 0 24 24"><path d="M4 20c2-6 5-9 8-9s6 3 8 9"/><path d="M12 11V3M9 6l3-3 3 3"/></svg></div><h3>Recolocação Profissional</h3><p>Orientação para quem está em transição de carreira.</p></div>
+      <div class="serv"><div class="bolha"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg></div><h3>Governança Familiar</h3><p>Apoio às relações e papéis em empresas familiares.</p></div>
+      <div class="serv"><div class="bolha"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/></svg></div><h3>Ciclo de Gente</h3><p>Avaliar e desenvolver as pessoas de forma contínua.</p></div>
+      <div class="serv"><div class="bolha"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div><h3>Implantação da área de RH</h3><p>Políticas, fluxos e processos para estruturar o RH.</p></div>
+    </div>
+    <div class="sigilo">
+      <div class="bolha"><svg viewBox="0 0 24 24"><path d="M12 1a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V11a2 2 0 0 0-2-2h-1V6a5 5 0 0 0-5-5zm-3 5a3 3 0 0 1 6 0v3H9V6zm3 8a2 2 0 0 1 1 3.7V20h-2v-2.3A2 2 0 0 1 12 14z"/></svg></div>
+      <div><b>Seus dados em boas mãos</b><p>Tudo o que é compartilhado nos processos de recrutamento e seleção é tratado com total sigilo e segurança.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-bottom:0">
+  <div class="faixa">
+    <div class="foto" style="background-image:url('https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=1800&q=80')"></div>
+    <div class="txt"><blockquote>“Atração, retenção e desenvolvimento de pessoas, despertando o orgulho em fazer parte.”</blockquote><small>Ana Tomé · Consultora na área de Gente</small></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="chip">Histórias de quem caminhou junto</span>
+    <h2>Palavras que me inspiram</h2>
+    <div class="depos">
+      <div class="depo grande"><p>“A Ana tem um dom de enxergar as pessoas. Ela nos ajudou a montar um time que hoje é a cara da nossa empresa.”</p><div class="quem"><i></i><div><b>Nome do cliente</b><small>Cargo · empresa</small></div></div></div>
+      <div class="depo"><p>“Saí da mentoria com clareza e coragem para assumir a coordenação. Foi transformador.”</p><div class="quem"><i></i><div><b>Nome do cliente</b><small>Cargo · empresa</small></div></div></div>
+      <div class="depo"><p>“Nossos gestores passaram a conversar de outro jeito com as equipes. O clima mudou.”</p><div class="quem"><i></i><div><b>Nome do cliente</b><small>Cargo · empresa</small></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="vagas" style="padding-top:0">
+  <div class="wrap">
+    <div class="vagas-box">
+      <div>
+        <span class="chip">@anatomevagas</span>
+        <h2>Quer fazer parte de um novo time?</h2>
+        <p class="lead" style="margin-bottom:32px">Conheço empresas incríveis buscando pessoas como você. Dá uma olhada nas vagas e envie seu currículo — cada um é lido com atenção.</p>
+        <a href="#" class="btn btn-m">Ver todas as vagas</a>
+      </div>
+      <div class="vlist">
+        <a class="v" href="#"><div><b>Analista de Recursos Humanos</b><small>Uberaba/MG · Presencial</small></div><span>→</span></a>
+        <a class="v" href="#"><div><b>Supervisor(a) Comercial</b><small>Uberaba/MG · Híbrido</small></div><span>→</span></a>
+        <a class="v" href="#"><div><b>Assistente Administrativo</b><small>Uberlândia/MG · Presencial</small></div><span>→</span></a>
+        <a class="v" href="#"><div><b>Não achou sua vaga?</b><small>Deixe seu currículo no banco de talentos</small></div><span>+</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="artigos" style="padding-top:0">
+  <div class="wrap">
+    <span class="chip">Conteúdos</span>
+    <h2>Para ler com um café</h2>
+    <div class="artigos">
+      <a class="art" href="#"><div class="foto" style="background-image:url('https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&q=80')"></div><small>Lideranças</small><h3>Feedback é um presente — quando dado com cuidado</h3></a>
+      <a class="art" href="#"><div class="foto" style="background-image:url('https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=800&q=80')"></div><small>Recolocação</small><h3>Como se preparar para uma entrevista sem ansiedade</h3></a>
+      <a class="art" href="#"><div class="foto" style="background-image:url('https://images.unsplash.com/photo-1517048676732-d65bc937f952?w=800&q=80')"></div><small>Segurança psicológica</small><h3>Pequenos rituais que deixam o time em sintonia</h3></a>
+    </div>
+  </div>
+</section>
+
+<section id="contato" style="padding-top:0">
+  <div class="wrap">
+    <div class="contato">
+      <div>
+        <span class="chip">Vamos juntos nesta jornada?</span>
+        <h2>Me conta o que você precisa.</h2>
+        <p class="lead">Sem compromisso: um bate-papo para entender o seu momento e pensar juntos no melhor caminho.</p>
+        <div class="info">
+          <span><b>Onde estou:</b> Av. Augusto Cesar Vanucci, 412 · Jockey Park · Uberaba/MG</span>
+          <span><b>E-mail:</b> ana.tome@anatomerh.com.br</span>
+          <span><b>WhatsApp:</b> (34) 99972-4795</span>
+          <span><b>Instagram:</b> @anatomeconsultora · @anatomevagas</span>
+        </div>
+      </div>
+      <form class="whats-card" onsubmit="return false">
+        <a href="#" class="btn z"><svg><use href="#zap"/></svg>Chamar no WhatsApp</a>
+        <p style="text-align:center;font-size:14px;color:var(--suave)">ou deixe uma mensagem</p>
+        <input placeholder="Seu nome">
+        <input placeholder="Seu e-mail" type="email">
+        <textarea rows="4" placeholder="Como posso te ajudar?"></textarea>
+        <button class="btn btn-m" style="justify-content:center">Enviar mensagem</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <a href="#" class="logo"><img src="img/logo-ana-tome.png" alt="Ana Tomé"></a>
+  <div class="tl">Pessoas em crescimento, equipes em sintonia.</div>
+  <div class="redes"><a href="#">@anatomeconsultora</a><a href="#">@anatomevagas</a><a href="#">LinkedIn</a></div>
+  <small>© 2026 Ana Tomé Desenvolvimento de Pessoas · Uberaba/MG</small>
+</footer>
+
+<a href="#" class="whats" aria-label="WhatsApp"><svg><use href="#zap"/></svg></a>
+
+</body>
+</html>
