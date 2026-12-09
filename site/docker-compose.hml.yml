@@ -1,4 +1,4 @@
-# Ambiente de homologação (HML) do site Ana Tomé.
+# Ambiente de homologação (HML) do site Ana Tomé, atrás do Traefik da VPS.
 # Uso (dentro da pasta site/):
 #   docker compose -f docker-compose.hml.yml --env-file .env.hml up -d --build
 
@@ -59,34 +59,27 @@ services:
       - storage_public:/var/www/html/storage/app/public:ro
     depends_on:
       - app
-    networks: [internal]
-    # Descomente para testar direto pelo IP (http://IP_DA_VPS:8080) antes do domínio:
-    # ports:
-    #   - "8080:80"
-
-  caddy:
-    image: caddy:2-alpine
-    restart: unless-stopped
-    environment:
-      HML_DOMAIN: ${HML_DOMAIN}
-    ports:
-      - "80:80"
-      - "443:443"
-      - "443:443/udp"
-    volumes:
-      - ./docker/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
-      - caddy_data:/data
-      - caddy_config:/config
-    depends_on:
-      - web
-    networks: [internal]
+    networks: [internal, traefik]
+    # Sem "ports": quem recebe 80/443 é o Traefik que já roda na VPS.
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=${TRAEFIK_NETWORK:-traefik-proxy}
+      - traefik.http.routers.anatome-hml.rule=Host(`${HML_DOMAIN}`)
+      - traefik.http.routers.anatome-hml.entrypoints=${TRAEFIK_ENTRYPOINT:-websecure}
+      - traefik.http.routers.anatome-hml.tls=true
+      - traefik.http.routers.anatome-hml.tls.certresolver=${TRAEFIK_CERTRESOLVER:-letsencrypt}
+      - traefik.http.routers.anatome-hml.middlewares=anatome-hml-noindex
+      - traefik.http.middlewares.anatome-hml-noindex.headers.customresponseheaders.X-Robots-Tag=noindex, nofollow
+      - traefik.http.services.anatome-hml.loadbalancer.server.port=80
 
 volumes:
   db_data:
   storage_public:
   storage_logs:
-  caddy_data:
-  caddy_config:
 
 networks:
   internal:
+  traefik:
+    # rede criada pelo projeto "traefik" do Gerenciador Docker da Hostinger
+    external: true
+    name: ${TRAEFIK_NETWORK:-traefik-proxy}
