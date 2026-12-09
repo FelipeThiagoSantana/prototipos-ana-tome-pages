@@ -1,0 +1,9 @@
+# HTTPS automático (Let's Encrypt) para o domínio de HML.
+{$HML_DOMAIN} {
+    encode zstd gzip
+
+    # HML não deve aparecer no Google
+    header X-Robots-Tag "noindex, nofollow"
+
+    reverse_proxy web:80
+}
