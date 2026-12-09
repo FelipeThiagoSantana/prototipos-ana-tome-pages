@@ -14,6 +14,9 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        // Atrás do proxy (Caddy/nginx no Docker): respeita X-Forwarded-* para gerar URLs https.
+        $middleware->trustProxies(at: '*');
+
         $middleware->web(append: [
             EnsureUserIsNotBlocked::class,
         ]);
