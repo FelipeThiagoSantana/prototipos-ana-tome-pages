@@ -51,6 +51,10 @@ O `SiteContentSeeder` grava todo o conteúdo atual do protótipo (textos, númer
 valores, frentes de trabalho, vagas, depoimentos, artigos, contato e rodapé). Ele pode ser executado de novo sem
 apagar o que foi editado: `php artisan db:seed --class=SiteContentSeeder`.
 
+## Ambiente de homologação (Docker)
+
+Passo a passo para subir o HML em uma VPS com Docker e HTTPS: [`docker/HML.md`](docker/HML.md).
+
 ## Papéis e permissões
 
 As permissões ficam em `app/Providers/AppServiceProvider.php` (Gates) e `app/Policies/VacancyPolicy.php`:
