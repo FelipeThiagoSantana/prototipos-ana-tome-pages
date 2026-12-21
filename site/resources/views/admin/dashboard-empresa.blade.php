@@ -32,7 +32,10 @@
                                 <p class="font-semibold text-gray-800">{{ $vacancy->title }}</p>
                                 <p class="text-xs text-gray-500">{{ $vacancy->location }} · {{ $vacancy->modality }} · {{ $vacancy->contract_type }}</p>
                             </div>
-                            <x-admin.status :status="$vacancy->status" />
+                            <div class="flex items-center gap-4">
+                                <a href="{{ route('painel.applications.index', ['vaga' => $vacancy->id]) }}" class="text-sm font-semibold text-petroleo hover:text-marsala">{{ $vacancy->applications_count }} {{ $vacancy->applications_count === 1 ? 'candidatura' : 'candidaturas' }}</a>
+                                <x-admin.status :status="$vacancy->status" />
+                            </div>
                         </li>
                     @empty
                         <li class="px-6 py-4 text-sm text-gray-500">Nenhuma vaga cadastrada.</li>

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\ApplicationController;
 use App\Http\Controllers\Admin\ArticleController;
 use App\Http\Controllers\Admin\CompanyController;
 use App\Http\Controllers\Admin\ContentItemController;
@@ -9,6 +10,7 @@ use App\Http\Controllers\Admin\MyCompanyController;
 use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\VacancyController;
+use App\Http\Controllers\Site\ApplicationController as SiteApplicationController;
 use App\Http\Controllers\Site\SiteController;
 use Illuminate\Support\Facades\Route;
 
@@ -19,6 +21,7 @@ Route::get('/', [SiteController::class, 'home'])->name('home');
 Route::get('/artigos', [SiteController::class, 'articles'])->name('site.articles');
 Route::get('/artigos/{article:slug}', [SiteController::class, 'article'])->name('site.article');
 Route::get('/vagas/{vacancy}', [SiteController::class, 'vacancy'])->name('site.vacancy');
+Route::post('/vagas/{vacancy}/candidatura', [SiteApplicationController::class, 'store'])->middleware('throttle:5,1')->name('site.vacancy.apply');
 Route::post('/contato', [SiteController::class, 'contact'])->middleware('throttle:5,1')->name('site.contact');
 
 /*
@@ -54,6 +57,12 @@ Route::middleware([
     Route::middleware('can:access-vacancies')->name('painel.')->group(function () {
         Route::resource('vagas', VacancyController::class)->except('show')
             ->parameters(['vagas' => 'vacancy'])->names('vacancies');
+
+        Route::get('candidaturas', [ApplicationController::class, 'index'])->name('applications.index');
+        Route::get('candidaturas/{application}', [ApplicationController::class, 'show'])->name('applications.show');
+        Route::get('candidaturas/{application}/curriculo', [ApplicationController::class, 'resume'])->name('applications.resume');
+        Route::patch('candidaturas/{application}', [ApplicationController::class, 'update'])->name('applications.update');
+        Route::delete('candidaturas/{application}', [ApplicationController::class, 'destroy'])->name('applications.destroy');
     });
 
     // Área da empresa
