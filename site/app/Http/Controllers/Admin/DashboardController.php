@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Article;
 use App\Models\Company;
 use App\Models\ContactMessage;
+use App\Models\JobApplication;
 use App\Models\User;
 use App\Models\Vacancy;
 use Illuminate\Http\Request;
@@ -23,7 +24,7 @@ class DashboardController extends Controller
 
             return view('admin.dashboard-empresa', [
                 'company' => $company,
-                'vacancies' => $company?->vacancies()->latest()->get() ?? collect(),
+                'vacancies' => $company?->vacancies()->withCount('applications')->latest()->get() ?? collect(),
             ]);
         }
 
@@ -31,6 +32,7 @@ class DashboardController extends Controller
             'stats' => [
                 'Vagas publicadas' => Vacancy::visible()->count(),
                 'Artigos publicados' => Article::where('is_published', true)->count(),
+                'Candidaturas não vistas' => JobApplication::whereNull('viewed_at')->count(),
                 'Mensagens não lidas' => ContactMessage::whereNull('read_at')->count(),
                 'Usuários ativos' => User::whereNull('blocked_at')->count(),
             ],

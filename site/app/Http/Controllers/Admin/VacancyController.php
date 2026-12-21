@@ -18,7 +18,7 @@ class VacancyController extends Controller
         $user = $request->user();
         $status = ApprovalStatus::tryFrom((string) $request->query('status'));
 
-        $vacancies = Vacancy::with('company')
+        $vacancies = Vacancy::with('company')->withCount('applications')
             ->when($user->isEmpresa(), fn ($q) => $q->where('company_id', $user->company->id))
             ->when($status, fn ($q) => $q->where('status', $status))
             ->orderByRaw('case when status = ? then 0 else 1 end', [ApprovalStatus::Pendente->value])

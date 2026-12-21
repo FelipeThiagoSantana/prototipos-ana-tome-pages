@@ -47,6 +47,8 @@ class CompanyController extends Controller
     /** Exclui a empresa, o usuário de acesso e as vagas dela. */
     public function destroy(Company $company): RedirectResponse
     {
+        // Remove vagas uma a uma para apagar também os currículos recebidos.
+        $company->vacancies()->each(fn ($vacancy) => $vacancy->delete());
         $company->user()->delete();
 
         return redirect()->route('painel.companies.index')->with('flash.banner', 'Empresa excluída.');

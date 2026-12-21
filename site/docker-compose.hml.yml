@@ -13,6 +13,7 @@ x-app: &app
   restart: unless-stopped
   volumes:
     - storage_public:/var/www/html/storage/app/public
+    - storage_private:/var/www/html/storage/app/private
     - storage_logs:/var/www/html/storage/logs
   networks: [internal]
 
@@ -75,6 +76,7 @@ services:
 volumes:
   db_data:
   storage_public:
+  storage_private:
   storage_logs:
 
 networks:

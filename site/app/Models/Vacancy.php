@@ -7,6 +7,8 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Facades\Storage;
 
 class Vacancy extends Model
 {
@@ -29,6 +31,18 @@ class Vacancy extends Model
         ];
     }
 
+    protected static function booted(): void
+    {
+        // As candidaturas saem junto com a vaga (cascade no banco); aqui removemos os arquivos.
+        static::deleting(fn (self $vacancy) => Storage::disk(JobApplication::DISK)
+            ->deleteDirectory(JobApplication::resumeFolder($vacancy->id)));
+    }
+
+    public function applications(): HasMany
+    {
+        return $this->hasMany(JobApplication::class);
+    }
+
     public function company(): BelongsTo
     {
         return $this->belongsTo(Company::class);
@@ -42,6 +56,12 @@ class Vacancy extends Model
     /**
      * Vagas visíveis no site: aprovadas e, quando de empresa, de empresa aprovada.
      */
+    /** Vagas que o usuário pode gerenciar no painel. */
+    public function scopeManageableBy(Builder $query, User $user): Builder
+    {
+        return $query->when(! $user->canManageContent(), fn ($q) => $q->where('company_id', $user->company?->id ?? 0));
+    }
+
     public function scopeVisible(Builder $query): Builder
     {
         return $query->where('status', ApprovalStatus::Aprovada)

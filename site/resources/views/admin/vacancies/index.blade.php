@@ -17,7 +17,7 @@
     <x-admin.card>
         <table class="min-w-full divide-y divide-gray-100 text-sm">
             <thead class="text-left text-xs uppercase tracking-wider text-gray-500">
-                <tr><th class="px-6 py-3">Vaga</th><th class="px-6 py-3">Empresa</th><th class="px-6 py-3">Situação</th><th class="px-6 py-3"></th></tr>
+                <tr><th class="px-6 py-3">Vaga</th><th class="px-6 py-3">Empresa</th><th class="px-6 py-3">Candidaturas</th><th class="px-6 py-3">Situação</th><th class="px-6 py-3"></th></tr>
             </thead>
             <tbody class="divide-y divide-gray-100">
                 @forelse ($vacancies as $vacancy)
@@ -27,6 +27,9 @@
                             <p class="text-xs text-gray-500">{{ $vacancy->category }} · {{ $vacancy->location }} · {{ $vacancy->modality }} · {{ $vacancy->contract_type }}</p>
                         </td>
                         <td class="px-6 py-3 text-gray-600">{{ $vacancy->company?->name ?? 'Consultoria' }}</td>
+                        <td class="px-6 py-3">
+                            <a href="{{ route('painel.applications.index', ['vaga' => $vacancy->id]) }}" class="font-semibold text-petroleo hover:text-marsala">{{ $vacancy->applications_count }}</a>
+                        </td>
                         <td class="px-6 py-3">
                             <x-admin.status :status="$vacancy->status" />
                             @if ($vacancy->review_note)<p class="mt-1 text-xs text-gray-500">{{ $vacancy->review_note }}</p>@endif
@@ -42,7 +45,7 @@
                         </td>
                     </tr>
                 @empty
-                    <tr><td colspan="4" class="px-6 py-6 text-center text-gray-500">Nenhuma vaga encontrada.</td></tr>
+                    <tr><td colspan="5" class="px-6 py-6 text-center text-gray-500">Nenhuma vaga encontrada.</td></tr>
                 @endforelse
             </tbody>
         </table>

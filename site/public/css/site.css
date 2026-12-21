@@ -182,4 +182,8 @@ footer .logo img{height:40px;filter:brightness(0) invert(1)}
 .vaga-box{background:var(--cinza-cl);border-radius:12px;padding:30px}
 .vaga-box b{display:block;color:var(--petroleo);margin-bottom:6px}
 .vaga-box p{color:var(--suave);font-size:14px;margin-bottom:20px}
+.candidatura{margin-top:48px;scroll-margin-top:110px}
+.candidatura h3{color:var(--petroleo);font-size:22px;margin-bottom:18px}
+.consentimento label{display:flex;gap:10px;align-items:flex-start;font-weight:400;color:var(--texto);font-size:13.5px;margin:0}
+.consentimento input{width:auto;margin-top:3px;flex:none}
 @media (max-width:960px){.artigos-todos,.vaga-detalhe{grid-template-columns:1fr}}
